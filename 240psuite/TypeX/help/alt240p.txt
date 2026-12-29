@@ -1,0 +1,13 @@
+              ALTERNATING 240p/480p
+
+Some devices have a delay when the source changes
+between resolutions, which happens in some games.
+This test allows to time that delay manually. 
+
+Press $A to switch the resolution; press it again
+when you are able to see the screen back in your
+display.
+
+The clock stops while the graphics card changes
+the mode, so only the delay of the display is
+counted.

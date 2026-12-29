@@ -1,0 +1,12 @@
+                     OPTIONS
+
+#GScanline Intensity:#G In the scaled modes the suite
+    can draw scanlines over the picture. This is
+    how dark they are, 0% eliminates them. Change
+    it with left and right.
+
+#GScanlines:#G Choose if they are drawn over the EVEN
+    or the ODD lines.
+
+Options are saved in #Yoptions.ini#Y, in the same 
+folder as the program.

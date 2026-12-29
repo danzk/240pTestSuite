@@ -1,0 +1,10 @@
+            PHASE & SAMPLE RATE CHECK
+
+This test allows you to check phase alignment
+in upscalers, and the clock and phase settings of
+panels connected to a VGA output.
+
+Press left or right to move, $X for checkerboard
+background.
+
+Designed by #CFirebrandX#C.
