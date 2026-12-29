@@ -1,0 +1,14 @@
+                    MDFOURIER
+
+This test generates a series of audio signals that
+are to be recorded and analyzed for comparison
+with the #CMDFourier#C tool on a computer.
+
+The Audio Equipment test is used, the same as on
+the #CDreamcast#C, and the samples are played back by
+the #GYamaha AICA#G.
+
+The sample rate is 44100hz.
+
+Visit #Yhttp://junkerhq.net/MDFourier#Y for details.
+#I/rd/help/qrmdf.kmg.gz#I

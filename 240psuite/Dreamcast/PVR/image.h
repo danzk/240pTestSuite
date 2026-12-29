@@ -22,6 +22,8 @@
 #ifndef IMAGES_H
 #define IMAGES_H
 
+#include "kostypes.h"
+
 #ifdef USE_PNG
 #include <png/png.h>
 #endif

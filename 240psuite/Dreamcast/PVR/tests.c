@@ -659,14 +659,16 @@ void ReflexNTimming()
 			sprintf(msg, "Vibration: %s", vibrate ? "on" : "off");
 			DrawStringS(200, 20+2*fh, 1.0f, 1.0f, 1.0f, msg);
 		}
+#ifndef __NAOMI__
 		else
 			DrawStringS(200, 20+2*fh, 1.0f, 1.0f, 1.0f, "Vibration: n/a");
+#endif
 
-		DrawStringS(20, 170, 0.0f, 1.0f, 0.0f, "Press \"A\" when the sprite is aligned with the background.");
-		DrawStringS(20, 170+fh, 0.0f, 1.0f, 0.0f, "Negative values mean you pressed \"A\" prematurely");
-		DrawStringS(20, 170+2*fh, 0.0f, 1.0f, 0.0f, "\"X\" button toggles horizontal and vertical movement.");
-		DrawStringS(20, 170+3*fh, 0.0f, 1.0f, 0.0f, "\"Y\" button toggles rhythmic timing.");
-		DrawStringS(20, 170+4*fh, 0.0f, 1.0f, 0.0f, "\"R\" trigger toggles audio feedback.");
+		DrawStringS(20, 170, 0.0f, 1.0f, 0.0f, "Press \"" BTN_A "\" when the sprite is aligned with the background.");
+		DrawStringS(20, 170+fh, 0.0f, 1.0f, 0.0f, "Negative values mean you pressed \"" BTN_A "\" prematurely");
+		DrawStringS(20, 170+2*fh, 0.0f, 1.0f, 0.0f, "\"" BTN_X "\" button toggles horizontal and vertical movement.");
+		DrawStringS(20, 170+3*fh, 0.0f, 1.0f, 0.0f, "\"" BTN_Y "\" button toggles rhythmic timing.");
+		DrawStringS(20, 170+4*fh, 0.0f, 1.0f, 0.0f, "\"" BTN_R "\" trigger toggles audio feedback.");
 		if(purupuru)
 			DrawStringS(20, 170+5*fh, 0.0f, 1.0f, 0.0f, "\"L\" trigger toggles vibration feedback.");
 

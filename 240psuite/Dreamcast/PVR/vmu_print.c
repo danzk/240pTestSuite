@@ -20,6 +20,7 @@
  */
 
 #include <kos.h>
+#include "vmu_print.h"
 #include "vmu_font.h"
 
 void vmu_clear_bitmap(uint8 bitmap[192])

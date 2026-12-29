@@ -22,6 +22,8 @@
 #ifndef SOUND_H
 #define SOUND_H
 
+#include "kostypes.h"
+
 void SoundTest();
 void AudioSyncTest();
 void MDFourier();

@@ -1,0 +1,53 @@
+                VIDEO MODES (1/4)
+
+The modes that can be used depend on #GDIP switch 1#G
+of the board. All of them are at 60hz.
+
+#Y15khz, with the switch in ON:#Y
+
+ #G240p:#G The progressive variant of NTSC 525i
+    line video, it has 263 lines of which 240
+    video lines are active. It is a full 320x240p
+    screen.
+
+ #G480i scaled 240p assets:#G This displays the 240p
+    patterns in 480i mode. The whole content of 
+    the suite is line doubled in this mode.
+                                   #C(cont...)#C
+                VIDEO MODES (2/4)
+
+ #G480i mixed 480p/240p assets (1:1):#G In this
+    mode the content of the suite is never line 
+    doubled.
+
+    As a result, most screens end up filling 1/4th
+    of the display in 1:1 pixel mode. However, 
+    there are several patterns in 480 resolution
+    that fill the screen, such as the grid, scroll
+    and overscan.
+
+
+
+
+                                   #C(cont...)#C
+                VIDEO MODES (3/4)
+
+#Y31khz, with the switch in OFF:#Y
+
+ #G480p scaled 240p assets & scanlines:#G  This 
+    displays the 240p patterns in 480p. The whole
+    content of the suite is line doubled, and
+    scanline parameters can be modified from the 
+    #GOptions#G menu, they can also be completely
+    disabled if needed.    
+
+ #G480p mixed 480p/240p assets (1:1):#G In this
+    mode the content of the suite is never line 
+    doubled.
+
+                                   #C(cont...)#C
+                VIDEO MODES (4/4)
+
+#GDisplay Information#G, in the #GHardware Tests#G menu,
+shows the signal that is being sent and the
+position of the switch.

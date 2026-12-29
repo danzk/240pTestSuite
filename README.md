@@ -96,6 +96,13 @@ run on any MIL-CD compatible Dreamcast after burning the CDI image
 (discjuggler format). It was coded using KallistiOS and some functionality from
 parallax (font support).
 
+Sega Naomi/Naomi 2:
+-------------------
+The Dreamcast version for these arcade boards. It is loaded with a NetDIMM and
+controlled from the arcade panel. It supports 240p and 480i at 15khz, and 480p at 
+31khz, depending on the DIP switch of the board. Details are in 
+[its folder](./240psuite/Naomi/README.md).
+
 Wii:
 ----
 This version of the suite needs a console able to run homebrew. It supports

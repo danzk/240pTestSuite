@@ -39,10 +39,40 @@
 
 #include "help.h"
 #include "menu.h"
-#include <zlib/zlib.h>
+#if __has_include(<zlib/zlib.h>)
+	#include <zlib/zlib.h>
+#else
+	#include <zlib.h>		// kos-ports from 2026
+#endif
 #include <dc/flashrom.h>
 
+#if __has_include(<zlib/zlib.h>)
 int zlib_getlength(char *filename);
+#else
+// It was in kos-ports until June 2026, the size is in the last four bytes
+static int zlib_getlength(char *filename)
+{
+	uint32	length = 0;
+	FILE	*fp = fopen(filename, "rb");
+
+	if(!fp)
+		return 0;
+	if(fseek(fp, -4, SEEK_END) != 0 || fread(&length, 1, 4, fp) != 4)
+		length = 0;
+	fclose(fp);
+	return length;
+}
+#endif
+
+#ifdef __NAOMI__
+	// There is no drive, the samples are in the romdisk
+	#define SAMPLES_DIR			"/rd/mdf/"
+	#define SAMPLES_TIME		"a few seconds"
+	#define cdrom_spin_down()	ERR_OK
+#else
+	#define SAMPLES_DIR			"/cd/"
+	#define SAMPLES_TIME		"about 10 seconds"
+#endif
 
 int isSIPPresent()
 {
@@ -54,6 +84,12 @@ int isSIPPresent()
 	return 1;
 }
 
+#ifdef __NAOMI__
+void LoadSysSettings()
+{
+	is_system_mono = 0;		// the BIOS has no such setting
+}
+#else
 void LoadSysSettings()
 {
 	int 				read = 0;
@@ -80,6 +116,7 @@ void LoadSysSettings()
 		dbglog(DBG_ERROR, "ERROR: flashrom_get_syscfg() returned %d\n", read); 
 #endif
 }
+#endif
 
 void SoundTest()
 {
@@ -256,6 +293,13 @@ void ConvertSamplesToMono()
 #define MDF_44	1
 #define MDF_48	2
 
+#ifdef __NAOMI__
+// Both files do not fit in the memory that an image can use
+int MDFSampleSelect(__attribute__((unused)) int sel)
+{
+	return MDF_44;
+}
+#else
 int MDFSampleSelect(int sel)
 {
 	fmenudata 	resmenudata[] = { {MDF_44, "44100hz (best)"}, {MDF_48, "48000hz"} };
@@ -263,6 +307,7 @@ int MDFSampleSelect(int sel)
 	VMURefresh("Select", "Frequency");
 	return(SelectMenu("Select Frequency", resmenudata, 2, sel));
 }
+#endif
 
 // Takes around 10 seconds, around ten seconds faster than uncompressed from CD-R
 int LoadGZMDFSamples(int khz, double *load_time)
@@ -275,11 +320,11 @@ int LoadGZMDFSamples(int khz, double *load_time)
 	switch(khz)
 	{
 		case MDF_44:
-			filename = "/cd/mdfourier-dac-44100.pcm.gz";
+			filename = SAMPLES_DIR "mdfourier-dac-44100.pcm.gz";
 			stream_samplerate = 44100;
 			break;
 		case MDF_48:
-			filename = "/cd/mdfourier-dac-48000.pcm.gz";
+			filename = SAMPLES_DIR "mdfourier-dac-48000.pcm.gz";
 			stream_samplerate = 48000;
 			break;
 		default:
@@ -296,7 +341,7 @@ int LoadGZMDFSamples(int khz, double *load_time)
 	
 	start = timer_us_gettime64();
 	updateVMU_wait();
-	DrawMessageOnce("Please wait while samples are loaded\n#G(about 10 seconds)#G");
+	DrawMessageOnce("Please wait while samples are loaded\n#G(" SAMPLES_TIME ")#G");
 	
 	file = gzopen(filename, "r");
 	if(!file)
@@ -430,10 +475,10 @@ void MDFourier()
 			if(stream_pos != stream_samples_size)
 				sprintf(msg, "Please record signal");
 			else
-				sprintf(msg, "Press #YA#Y to play again");
+				sprintf(msg, "Press #Y" BTN_A "#Y to play again");
 		}
 		else
-			sprintf(msg, "Press #YA#Y to play signal");
+			sprintf(msg, "Press #Y" BTN_A "#Y to play signal");
 		DrawStringSCentered(70+2*fh, 0.0f, 1.0f, 0.0f, msg);
 		if(khz == MDF_48)
 			DrawStringSCentered(70+10*fh, 1.0f, 1.0f, 0.0f, "Yamaha AICA has aliasing at 48khz"); 
@@ -856,10 +901,10 @@ void DrawSIPScreen(ImagePtr back, ImagePtr wave, char *Status, int accuracy, dou
 	DrawStringSCentered(60, 0.0f, 1.0f, 1.0f, "Lag Test via Microphone & Fast Fourier Transform"); 
 	DrawStringS(40, 120, 1.0f, 1.0f, 1.0f, Status);
 	if(showframes)
-		DrawStringS(38, 180, 1.0f, 1.0f, 1.0f, "Press X to toggle to frames");
+		DrawStringS(38, 180, 1.0f, 1.0f, 1.0f, "Press " BTN_X " to toggle to frames");
 	else
-		DrawStringS(38, 180, 1.0f, 1.0f, 1.0f, "Press X to toggle to milliseconds");
-	DrawStringS(38, 190, 1.0f, 1.0f, 1.0f, "Press Y to toggle loop mode");
+		DrawStringS(38, 180, 1.0f, 1.0f, 1.0f, "Press " BTN_X " to toggle to milliseconds");
+	DrawStringS(38, 190, 1.0f, 1.0f, 1.0f, "Press " BTN_Y " to toggle loop mode");
 	DrawStringS(120, 200, 0.0f, 1.0f, 0.0f, DPres);
 	sprintf(sr, "#CSR:#C%ghz", samplerate);
 	DrawStringS(40, 200, 1.0f, 1.0f, 1.0f, sr);

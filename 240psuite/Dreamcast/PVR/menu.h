@@ -25,7 +25,11 @@
 #include <stdlib.h>
 #include "image.h"
 
+#ifdef __NAOMI__
+#define VERSION_NUMBER "Naomi Ver. 2.08b"
+#else
 #define VERSION_NUMBER "Dreamcast Ver. 2.08b"
+#endif
 #define VERSION_DATE "01/09/2025"
 
 #define MENUSIZE_W 116
@@ -72,6 +76,7 @@ struct settings_st {
 };
 
 extern struct settings_st settings;
+extern struct settings_st default_settings;
 extern int is_system_mono;
 
 extern uint8 EndProgram;

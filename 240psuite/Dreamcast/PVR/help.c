@@ -203,7 +203,7 @@ void HelpWindow(char *filename, ImagePtr screen)
 		if(images[page])
 			DrawImage(images[page]);
 
-		DrawStringSCentered(200, 0.4f, 0.9f, 0.4f, "Press B to close");
+		DrawStringSCentered(200, 0.4f, 0.9f, 0.4f, "Press " BTN_B " to close");
 		EndScene();
 		
 		VMURefresh("   Help", vmuMsg);

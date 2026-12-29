@@ -1,0 +1,59 @@
+                    HELP (1/4)
+
+The 240p Test Suite was designed with two goals
+in mind:
+
+1) Evaluate 240p signal processing on modern TV
+sets and video processing equipment; and 
+
+2) Provide calibration patterns generated on your
+own hardware to help in properly calibrating the
+display's black, white and color levels.
+
+Help is available everywhere by pressing the
+#GStart#G button. Use right and left in the stick to
+navigate between help pages.
+                                         #C(cont...)#C
+                    HELP (2/4)
+
+This version is for the #YSega Naomi#Y and #YNaomi 2#Y.
+The video signal follows #GDIP switch 1#G of the board:
+
+  #YON#Y   15khz, with 240p and 480i
+  #YOFF#Y  31khz, with 480p
+
+#RAn arcade monitor can be damaged by a signal#R
+#Rthat it does not support#R, so set the switch for
+the monitor before turning the board on. If it is
+moved later, the suite changes to the other signal
+after about two seconds.
+
+
+                                         #C(cont...)#C
+                    HELP (3/4)
+
+  #GB1#G  Select                  #GB2#G  Back
+  #GB3#G to #GB6#G  Change with each test
+  #GSTART#G or #GTEST#G  Menu and help
+  #GSERVICE#G  The same as #GB2#G
+
+If your panel does not have six buttons, hold
+#GSTART#G and move the stick:
+
+  Left: #GB5#G   Right: #GB6#G   Up: #GB3#G   Down: #GB4#G
+
+Or use the buttons of #Yplayer 2#Y:
+
+  1: #GB5#G      2: #GB6#G       3: #GB4#G    4: #GB3#G
+                                         #C(cont...)#C
+                    HELP (4/4)
+
+The 240p suite is also available in other systems,
+including: #YSega Genesis#Y/#YMega Drive#Y, #YSega CD#Y/
+#YMega CD#Y, #YPC Engine#Y/#YTurbo Grafx-16#Y, #YPC Engine Duo#Y,
+#YSuper Nintendo#Y, #YNES#Y/#YFamicom#Y, #YNintendo GameCube#Y,
+#YNintendo Wii#Y, #YNeo Geo#Y, #Y32x#Y and #YSega Dreamcast#Y.
+
+Info on using this suite:
+  http://junkerhq.net/240p/
+#I/rd/help/qr.kmg.gz#I

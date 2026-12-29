@@ -1,0 +1,14 @@
+               DISPLAY INFORMATION
+
+#GBIOS used:#G The signal that the BIOS had set when
+    the suite started. It should be the one for
+    the position of the switch.
+
+#GSignal:#G Calculated from the registers of the
+    video chip, assuming that its clock is exact.
+
+#GRefresh rate:#G Measured from the time between
+    frames, with the clock of the CPU. 
+
+#GLate frames:#G The ones that took longer than one 
+    and a half refreshes. It should stay at zero.

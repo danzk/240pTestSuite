@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include "controller.h"
 #include "vmu.h"
+#ifdef __NAOMI__
+	#include "naomi.h"
+#endif
 
 uint16	OldButtonsInternal = 0;
 char	oldControllerName[30] = { '\0' };
@@ -45,6 +48,12 @@ void InitController()
 	strncpy(oldControllerName, dev->info.product_name, PNAME_SIZE);
 }
 
+#ifdef __NAOMI__
+cont_state_t *ReadController(__attribute__((unused)) uint16 num, uint16 *pressed)
+{
+	return ReadPanel(pressed);
+}
+#else
 cont_state_t *ReadController(uint16 num, uint16 *pressed)
 {
 #ifdef SCREENSHOTMODE
@@ -424,6 +433,7 @@ cont_state_t *ReadController(uint16 num, uint16 *pressed)
 #endif
 	return st;
 }
+#endif
 
 void DetectControllerType(maple_device_t *dev)
 {

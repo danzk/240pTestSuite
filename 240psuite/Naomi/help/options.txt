@@ -1,0 +1,29 @@
+                  OPTIONS (1/2)
+
+#GPVR Deflicker Filter:#G Many games use this for a
+    stable image in #Y480i#Y. It works by slightly
+    blurring the screen.
+
+#GPVR Texture Dithering:#G Another filter, made for
+    composite video signals.
+
+#GUse KOS Video Defaults:#G Uses #CKallistiOS#C default
+    240p mode instead of the custom one.
+
+#GUse BIOS Register Defaults:#G Uses the sync pulses
+    set by the #CBIOS#C instead of the custom ones.
+
+                                        #C(cont...)#C
+                  OPTIONS (2/2)
+
+#GScanline Intensity:#G When in line doubled 480p
+    mode, the suite allows the display of rendered
+    scanlines. 0% eliminates them.
+
+#GScanlines:#G Even or odd scanlines in that mode.
+
+#GUse FrameBuffer copy:#G Shows the screen behind
+    the menus. They open faster without it.
+
+#GReset all options to defaults:#G Options are not
+    saved, so this is the same as restarting.

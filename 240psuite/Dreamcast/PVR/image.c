@@ -22,7 +22,11 @@
 #include <kos.h>
 #include <kmg/kmg.h>
 #include <kos/img.h>
-#include <zlib/zlib.h>
+#if __has_include(<zlib/zlib.h>)
+	#include <zlib/zlib.h>
+#else
+	#include <zlib.h>		// kos-ports from 2026
+#endif
 #include <assert.h>
 
 #include "image.h"
