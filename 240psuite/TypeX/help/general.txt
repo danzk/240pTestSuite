@@ -1,0 +1,55 @@
+                    HELP (1/4)
+
+The 240p Test Suite was designed with two goals
+in mind:
+
+1) Evaluate 240p signal processing on modern TV
+sets and video processing equipment; and 
+
+2) Provide calibration patterns generated on your
+own hardware to help in properly calibrating the
+display's black, white and color levels.
+
+Help and options are available everywhere by 
+pressing the $S button.
+#Y[Please press right for next help page]#Y
+                                       #C(cont...)#C
+                    HELP (2/4)
+
+This version is for the Taito Type X and Type X2,
+and works on other PCs with Windows XP. It reads
+the panel from the JVS I/O board. A keyboard and
+game pads can be used at the same time.
+
+  Panel     Keyboard
+  $A        Z, Enter    Select
+  $B        X, Esc      Back
+  $X  $Y    C  V        Change with each test
+  $L  $R    B  N        Change with each test
+  $S     1, F1       Menu and help
+
+F12 saves a picture of the screen.
+                                       #C(cont...)#C
+                    HELP (3/4)
+
+If your panel does not have six buttons there are
+two other ways to use the ones that are missing.
+
+Hold $S and move the stick:
+  Left: $L   Right: $R   Up: $X   Down: $Y
+
+Or use the buttons of #Yplayer 2#Y:
+  1: $L      2: $R       3: $Y    4: $X
+
+The test switch does the same as $S. The panel
+can be checked with the #GInput Test#G, which is in
+the #GHardware tools#G menu.
+
+                                       #C(cont...)#C
+                    HELP (4/4)
+
+The 240p suite is also available in other systems,
+including: #YSega Genesis#Y/#YMega Drive#Y, #YSega CD#Y/
+#YMega CD#Y, #YPC Engine#Y/#YTG-16#Y, #YSuper Nintendo#Y,
+#YNES#Y, #YNintendo GameCube#Y, #YNintendo Wii#Y, #YNeo Geo#Y,
+#YGameBoy#Y, #YJaguar#Y, #Y32x#Y, #YSega Dreamcast#Y, etc.

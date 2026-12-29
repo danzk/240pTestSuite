@@ -1,0 +1,12 @@
+                    AUDIO SYNC
+
+The dot touches the bar once every two seconds.
+The whole screen flashes at that moment, and a
+tone should be heard at the same time.
+
+A camera or an oscilloscope can be used to measure
+the difference between them. The tone is placed
+from the position reported by the sound card, so
+an error of one or two frames is possible.
+
+Press $A to pause.

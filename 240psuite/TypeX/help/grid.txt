@@ -1,0 +1,29 @@
+                    GRID (1/2)
+
+This grid uses a 320x240 pattern, and should fill
+all of the 4:3 visible area. 
+
+You can use it to verify that all the visible area
+is being displayed, and that there is no
+distortion present. 
+
+You should target the #Ggreen#G borders on CRTs.
+           White   90%      #GGreen#G 91%
+           #MMagenta#M 95%      #CCyan#C 100%
+
+A 640x480 grid is shown in the 480p 1:1 mode.
+
+                                       #C(cont...)#C
+                    GRID (2/2)
+
+In other 1:1 modes the grid is made of 40x40 
+squares, starting from the center. The outermost
+pixels of the screen are #Rred#R. If you can't see 
+all four red lines the display is cropping the
+image, and if they look blurry it is scaling it.
+
+The d-pad can be used to move the grid around the
+video signal. $A button resets it to its position.
+
+The $X button toggles a green background.
+The $Y button changes the grid type.

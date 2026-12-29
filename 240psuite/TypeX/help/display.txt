@@ -1,0 +1,14 @@
+               DISPLAY INFORMATION
+
+#GDisplay:#G The mode set by the display driver.
+
+#GRefresh rate:#G Measured from the time between
+    frames, with the computer's clock. Many games
+    advance one step per frame, so their speed 
+    changes with it.
+
+#GLate frames:#G The ones that took longer than one 
+    and a half refreshes. It should stay at zero
+    while nothing else is running. 
+    
+Press $A to count again.

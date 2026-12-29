@@ -107,6 +107,13 @@ Gamecube:
 This version has the same features as the Wii version, can be ran from CD or
 an SD card media launcher.
 
+Taito Type X/Type X2:
+---------------------
+A Windows XP version for these arcade boards, based on the Wii one. It uses 
+Direct3D 9 at 640x480, 320x240 or the resolution of the panel, and it is 
+controlled from the arcade panel through JVS. It also works on other PCs with 
+Windows XP. Details are in [its folder](./240psuite/TypeX/README.md).
+
 Contributors
 ===============================================================================
     * Code: Artemio Urbina

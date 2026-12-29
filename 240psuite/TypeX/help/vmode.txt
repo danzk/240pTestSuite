@@ -1,0 +1,59 @@
+                VIDEO MODES (1/4)
+
+The $H sends video to the monitor through its
+graphics card. Most games use 640x480 at 31khz,
+and that is what this suite starts with.
+
+After changing the mode press $A to keep it. If
+the monitor can't show it wait ten seconds, and
+the previous one will come back. The one you keep
+is used the next time the suite starts.
+
+#YAn arcade monitor can be damaged by a signal it
+was not made for. Don't choose a mode that your
+monitor does not support.#Y
+
+                                       #C(cont...)#C
+                VIDEO MODES (2/4)
+
+ #G240p:#G A 320x240 mode, only available when the
+    display driver has one. Drivers usually send
+    each line twice so that it can be shown in a
+    31khz monitor. It is a real 240p signal at
+    15khz only if the driver was set up for it.
+
+ #G480p scaled 240p assets & scanlines:#G The 240p
+    patterns in 640x480, with each pixel drawn as
+    2x2 pixels. Scanlines can be added from the
+    #GOptions#G menu.
+
+
+
+                                       #C(cont...)#C
+                VIDEO MODES (3/4)
+
+ #G480p mixed 480p/240p assets (1:1):#G In this
+    mode the patterns are never enlarged. As a
+    result, many of them fill 1/4th of the 
+    display. However, there are several patterns
+    in 480 resolution that fill the screen, such
+    as the grid, scroll and overscan.
+
+ #GOther resolutions:#G The same two options for the
+    panels used in newer cabinets, like 1280x720
+    or 1360x768. Pick the native resolution of
+    the panel with left and right.
+
+
+                                       #C(cont...)#C
+                VIDEO MODES (4/4)
+
+In scaled modes the 240p patterns are enlarged by
+a whole number, as big as they fit, and centered.
+There is no filtering of any kind.
+
+All modes are progressive. Interlaced modes, such
+as 480i, are not supported in this version.
+
+#GDisplay Information#G in the #GHardware tools#G menu
+shows the refresh rate that was measured.
