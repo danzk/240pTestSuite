@@ -2532,7 +2532,11 @@ void ShowBIOSandFlash()
 
 #define VISIBLE_HORZ	16
 #define VISIBLE_VERT	26
-#define MAX_LOCATIONS	17
+#ifdef __NAOMI__
+	#define MAX_LOCATIONS	8
+#else
+	#define MAX_LOCATIONS	17
+#endif
 #define MEM_VIEWER_BUFF	20
 
 void MemoryViewer(uint32 address)
@@ -2542,6 +2546,16 @@ void MemoryViewer(uint32 address)
 	uint16		pressed;		
 	uint32		crc = 0;
 	ImagePtr	back = NULL;
+#ifdef __NAOMI__
+	uint32		locations[MAX_LOCATIONS] = { 	0x00000000, 0x00200000,
+												0x00240000, 0x04000000,
+												0x0C000000, 0x0C020000,
+												0x14000000, 0x1FFFFFFF};
+	char		*names[MAX_LOCATIONS] = { 	"Boot ROM (2 Mb)", "Backup SRAM", 
+											"System devices", "Texture (16 Mb)",
+											"BIOS and KOS", "KOS Application",
+											"Other devices", "NULL"};
+#else
 	uint32		locations[MAX_LOCATIONS] = { 	0x00000000, 0x00200000,
 												0x00240000, 0x04000000,
 												0x0C000000, 0x0C000100, // KallistiOS 
@@ -2558,6 +2572,7 @@ void MemoryViewer(uint32 address)
 											"KOS Unused", "KOS Application",
 											"System memory", "Tile Accelerator",
 											"Texture memory", "G2 devices", "NULL"};
+#endif
 	controller	*st;
 
 	back = LoadIMG("/rd/black.kmg.gz", 1);

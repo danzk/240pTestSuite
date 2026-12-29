@@ -35,6 +35,12 @@
 #include "help.h"
 #include "menu.h"
 
+#ifdef __NAOMI__
+	#define IRE_BUTTON	0		// the voltages are the ones of a Dreamcast
+#else
+	#define IRE_BUTTON	CONT_Y
+#endif
+
 void DrawPluge()
 {
 	int 		done = 0, text = 0, ShowHelp = 0, oldvmode = -1;
@@ -228,7 +234,7 @@ void DrawPluge()
 			if (pressed & CONT_X)
 				ShowHelp = 120;
 				
-			if (pressed & CONT_Y)
+			if (pressed & IRE_BUTTON)
 			{
 				matchIRE = !matchIRE;
 				sprintf(vmuMsg2, matchIRE ? " 714.3 mV IRE" : " 800.0 mV IRE");
@@ -344,7 +350,7 @@ void DrawEBUColorBars()
 				refreshVMU = 1;
 			}
 			
-			if (pressed & CONT_Y)
+			if (pressed & IRE_BUTTON)
 			{
 				matchIRE = !matchIRE;
 				sprintf(vmuMsg2, matchIRE ? " 714.3 mV IRE" : " 800.0 mV IRE");
@@ -459,7 +465,7 @@ void DrawSMPTEColorBars()
 				refreshVMU = 1;
 			}
 			
-			if (pressed & CONT_Y)
+			if (pressed & IRE_BUTTON)
 			{
 				matchIRE = !matchIRE;
 				sprintf(vmuMsg2, matchIRE ? " 714.3 mV IRE" : " 800.0 mV IRE");
@@ -545,7 +551,7 @@ void DrawGrayRamp()
 			if (pressed & CONT_B)
 				done =	1;								
 				
-			if (pressed & CONT_Y)
+			if (pressed & IRE_BUTTON)
 			{
 				matchIRE = !matchIRE;
 				sprintf(vmuMsg2, matchIRE ? " 714.3 mV IRE" : " 800.0 mV IRE");
@@ -786,7 +792,7 @@ void DrawWhiteScreen()
 			}
 			else
 			{
-				if (pressed & CONT_Y)
+				if (pressed & IRE_BUTTON)
 				{
 					matchIRE = !matchIRE;
 					sprintf(vmuMsg2, matchIRE ? " 714.3 mV IRE" : " 800.0 mV IRE");
@@ -1003,7 +1009,7 @@ void DrawColorBars()
 			if (pressed & CONT_X)
 				showborder = 120;
 				
-			if (pressed & CONT_Y)
+			if (pressed & IRE_BUTTON)
 			{
 				matchIRE = !matchIRE;
 				sprintf(vmuMsg2, matchIRE ? " 714.3 mV IRE" : " 800.0 mV IRE");
@@ -1123,7 +1129,7 @@ void Draw601ColorBars()
 			if (pressed & CONT_B)
 				done =	1;
 			
-			if (pressed & CONT_Y)
+			if (pressed & IRE_BUTTON)
 			{
 				matchIRE = !matchIRE;
 				sprintf(vmuMsg2, matchIRE ? " 714.3 mV IRE" : " 800.0 mV IRE");
@@ -1226,7 +1232,7 @@ void DrawColorBleed()
 			if (pressed & CONT_A)
 				type = !type;
 				
-			if (pressed & CONT_Y)
+			if (pressed & IRE_BUTTON)
 			{
 				matchIRE = !matchIRE;
 				sprintf(vmuMsg2, matchIRE ? " 714.3 mV IRE" : " 800.0 mV IRE");
@@ -1692,7 +1698,7 @@ void Draw100IRE()
 				changed_palette = 1;
 			}
 			
-			if (pressed & CONT_Y)
+			if (pressed & IRE_BUTTON)
 			{
 				matchIRE = !matchIRE;
 				sprintf(vmuMsg2, matchIRE ? " 714.3 mV IRE" : " 800.0 mV IRE");
@@ -2465,7 +2471,7 @@ void DrawHCFR()
 			if (pressed & CONT_B)
 				done =	1;								
 				
-			if (pressed & CONT_Y)
+			if (pressed & IRE_BUTTON)
 			{
 				matchIRE = !matchIRE;
 				sprintf(vmuMsg2, matchIRE ? " 714.3 mV IRE" : " 800.0 mV IRE");

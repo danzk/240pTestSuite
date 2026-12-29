@@ -69,6 +69,7 @@ include $(KOS_BASE)/Makefile.rules
             menu.c \
 
 HEADERS	=\
+            kostypes.h \
             image.h \
             font.h \
             help.h \

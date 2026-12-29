@@ -1,0 +1,14 @@
+                 AUDIO SYNC TEST
+
+This test flashes the whole screen white for a
+frame, along with a #C1 khz#C test tone.
+
+You can verify the sync between audio and video
+with recording equipment or specialized hardware.
+
+It was manually aligned on a #CDreamcast#C, which has
+the same sound chip, and is #C2.0ms#C out of sync in 
+average there. It has not been measured in a 
+#CNaomi#C.
+
+It can be paused with the #GA#G button.

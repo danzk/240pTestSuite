@@ -22,7 +22,11 @@
 #include <kos.h>
 #include <kmg/kmg.h>
 #include <kos/img.h>
-#include <zlib/zlib.h>
+#if __has_include(<zlib/zlib.h>)
+	#include <zlib/zlib.h>
+#else
+	#include <zlib.h>		// kos-ports from 2026
+#endif
 #include <assert.h>
 #include <stdlib.h>
 
@@ -35,6 +39,9 @@
 #include "vmu.h"
 #include "vmufs.h"
 #include "hardware.h"
+#ifdef __NAOMI__
+	#include "naomi.h"
+#endif
 	
 uint8		EndProgram = 0;
 uint8		refreshVMU = 0;
@@ -352,7 +359,11 @@ void DrawShowMenu()
 		DrawStringS(x, y, r, sel == c ? 0 : g,	sel == c ? 0 : b,
 				"Close Menu"); y += 2* fh; c++;			
 		DrawStringS(x, y, r-0.2, sel == c ? 0 : g,	sel == c ? 0 : b,
+#ifdef __NAOMI__
+				"BIOS Test Menu"); y += 3* fh; 		
+#else
 				"Exit 240p Suite"); y += 3* fh; 		
+#endif
 		
 		EndScene();	
 
@@ -388,12 +399,20 @@ void DrawShowMenu()
 						HelpWindow(HelpData, fbtexture);
 						break;					
 					case 2:		
+#ifdef __NAOMI__
+						NaomiVideoMode(fbtexture);
+#else
 						SelectVideoMode(fbtexture);
+#endif
 						back->x = (dW - MENUSIZE_W) / 2;
 						back->y = (dH - MENUSIZE_H) / 2;
 						break;
 					case 3:		
+#ifdef __NAOMI__
+						NaomiOptions(fbtexture);
+#else
 						ChangeOptions(fbtexture);
+#endif
 						break;
 					case 4:
 						DrawCredits(fbtexture);
@@ -1727,9 +1746,9 @@ int DrawMessageInternal(char *msg, int waitinput, int isquestion, char *replies)
 		if(replies == NULL)
 		{
 			if(waitinput && !isquestion)
-				DrawStringSCentered(163, 0.4f, 0.9f, 0.4f, "Press B to close");
+				DrawStringSCentered(163, 0.4f, 0.9f, 0.4f, "Press " BTN_B " to close");
 			if(isquestion)
-				DrawStringSCentered(163, 1.0f, 1.0f, 1.0f, "Press #GA#G to accept or #GB#G to close");
+				DrawStringSCentered(163, 1.0f, 1.0f, 1.0f, "Press #G" BTN_A "#G to accept or #G" BTN_B "#G to close");
 		}
 		else
 			DrawStringSCentered(163, 1.0f, 1.0f, 1.0f, replies);

@@ -1,0 +1,14 @@
+                       GRID
+
+This grid uses a #C320x240#C pattern, and should fill
+all the 4:3 visible area. 
+
+You can use it to verify that all the visible
+area is being displayed, and that there is no
+distortion present.
+
+A #C640x480#C Grid can be shown in the 480i and 480p
+modes that are 1:1.
+
+- You can press #GA#G to toggle the full signal video
+border on and off.

@@ -22,6 +22,8 @@
 #ifndef HARDWARE_H
 #define HARDWARE_H
 
+#include "kostypes.h"
+
 /*
 	From MAME: dccons.cpp 
 	

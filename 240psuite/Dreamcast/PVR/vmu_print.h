@@ -22,6 +22,8 @@
 #ifndef VMU_PRINT_H
 #define VMU_PRINT_H
 
+#include "kostypes.h"
+
 void vmu_clear_bitmap(uint8 bitmap[192]);
 void vmu_invert_bitmap(uint8 bitmap[192]);
 

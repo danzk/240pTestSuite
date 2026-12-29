@@ -1,0 +1,5 @@
+build/
+romdisk.img
+romdisk.o
+240psuite-naomi.elf
+240psuite-naomi.bin

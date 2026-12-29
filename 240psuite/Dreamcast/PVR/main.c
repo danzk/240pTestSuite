@@ -40,7 +40,13 @@
 #include "help.h"
 #include "menu.h"
 
+#ifdef __NAOMI__
+#include "naomi.h"
+
+KOS_INIT_FLAGS(INIT_IRQ | INIT_THD_PREEMPT | INIT_FS_ALL | INIT_FS_ROMDISK | INIT_MIE | INIT_NO_DCLOAD);
+#else
 KOS_INIT_FLAGS(INIT_DEFAULT | INIT_FS_ROMDISK);
+#endif
 
 void TestPatternsMenu(ImagePtr title, ImagePtr sd);
 void TestPatternsColorMenu(ImagePtr title, ImagePtr sd);
@@ -56,21 +62,28 @@ ImagePtr SD_b1 = NULL, SD_b2 = NULL;
 int main(void)
 {
 	int 		done = 0, sel = 1, joycnt = 0;
-	int			broadcast = FLASHROM_BROADCAST_UNKNOWN, loadedvmu = VMU_NOSAVE;
+	int			loadedvmu = VMU_NOSAVE;
 	uint16		pressed;
 	ImagePtr	title = NULL, sd = NULL;
 	controller	*st = NULL;
 	char		error[256];
 
+#ifdef __NAOMI__
+	NaomiInit();
+#else
+	int			broadcast = FLASHROM_BROADCAST_UNKNOWN;
+
 	cdrom_init();
 	if(cdrom_spin_down() != ERR_OK)
 		dbglog(DBG_ERROR,"Could not stop GD-ROM from spinning\n");
+#endif
 
 	vcable = vid_check_cable();
 
 	InitImages();
 	InitController();
 	
+#ifndef __NAOMI__
 	// Define if PAL modes are enabled
 	broadcast = flashrom_get_broadcast(0);
 	if(broadcast != FLASHROM_BROADCAST_NTSC && 
@@ -85,6 +98,7 @@ int main(void)
 	if(isMemCardPresent() && 
 		MemcardSaveExists(VMU_NAME, NULL, NULL, NULL) == VMU_SAVE_EXISTS)
 			loadedvmu = LoadMemCardSave(error, 0);
+#endif
 	
 	// Boot in 640x480 is VGA, or 288 in PAL for safety,
 	// Some monitors take PAL60 as NTSC 4.43 and decode colors incorrectly
@@ -192,7 +206,11 @@ int main(void)
 					AudioTestsMenu(title, sd);
 					break;
 				case 4:
+#ifdef __NAOMI__
+					NaomiHardwareMenu(title, sd);
+#else
 					HardwareTestsMenu(title, sd);
+#endif
 					break;
 				case 5:
 					ShowMenu(GENERALHELP);
@@ -223,9 +241,13 @@ int main(void)
 	ReleaseFont();
 	CleanImages();
 	snd_stream_shutdown();
+#ifdef __NAOMI__
+	NaomiBIOSMenu();
+#else
 	cdrom_shutdown();
 #ifndef DCLOAD
 	arch_menu();
+#endif
 #endif
 	return 0;
 }
@@ -1014,7 +1036,9 @@ int DrawFooter(float x, float y, int sel, int c, int showcredits)
 	float 	g = 1.0f;
 	float 	b = 1.0f;
 	char	vdata[40], msg[100];
+#ifndef __NAOMI__
 	char	region[40], broadcast[40];
+#endif
 	
 	DrawStringS(x, y, r-0.2, sel == c ? 0 : g, sel == c ? 0 : b, "Configuration"); y += fh; c++;
 	if(showcredits)
@@ -1039,6 +1063,9 @@ int DrawFooter(float x, float y, int sel, int c, int showcredits)
 	g = 0.8f;
 	b = 0.8f;
 	
+#ifdef __NAOMI__
+	DrawStringS(x, y, r, g, b, NaomiBoardName());
+#else
 	if(!is_flashrom_region_data_changed())
 		sprintf(region, "%s", get_flash_region_str(0));
 	else
@@ -1061,10 +1088,15 @@ int DrawFooter(float x, float y, int sel, int c, int showcredits)
 
 	sprintf(msg, "%s %s", region, broadcast);
 	DrawStringS(x, y, r, g, b, msg);
+#endif
 	
 	y += fh - 2;
 	// Check cable is done at EndScene globally
 	GetVideoModeStr(vdata, 1);
+#ifdef __NAOMI__
+	sprintf(msg, "%s %s", vcable == CT_VGA ? "31khz" : "15khz", vdata);
+	DrawStringS(x, y, r, g, b, msg);
+#else
 	switch(vcable)
 	{
 		case CT_RGB:
@@ -1092,6 +1124,7 @@ int DrawFooter(float x, float y, int sel, int c, int showcredits)
 			DrawStringS(x, y, r, g, b, msg);
 			break;
 	}
+#endif
 	
 	return c;
 }
